@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.mycompany.cadastroprodutofx.ProdutoController"
+      spacing="12"
+      alignment="TOP_CENTER"
+      stylesheets="@estilo.css">
+
+    <padding>
+        <Insets top="25" right="25" bottom="25" left="25"/>
+    </padding>
+
+    <Label text="Sistema de Cadastro de Produtos" styleClass="titulo"/>
+
+    <!-- Formulário -->
+    <VBox spacing="10" maxWidth="400">
+
+        <TextField fx:id="txtNome" promptText="Nome do produto"/>
+        <TextField fx:id="txtPreco" promptText="Preço"/>
+        <TextField fx:id="txtCategoria" promptText="Categoria"/>
+
+        <HBox spacing="10" alignment="CENTER">
+
+            <Button text="Salvar"
+                    styleClass="button-a"
+                    onAction="#salvarProduto"/>
+
+            <Button text="Editar"
+                    styleClass="button-edit"
+                    onAction="#editarProduto"/>
+
+            <Button text="Excluir"
+                    styleClass="button-v"
+                    onAction="#excluirProduto"/>
+        </HBox>
+    </VBox>
+
+    <!-- Pesquisa -->
+    <HBox spacing="10" alignment="CENTER">
+        <Label text="Pesquisar:"/>
+        <TextField fx:id="txtPesq" promptText="Buscar por nome"/>
+    </HBox>
+
+    <!-- Tabela -->
+    <TableView fx:id="tabelaProdutos" prefWidth="600">
+
+        <columns>
+            <TableColumn fx:id="colNome" text="Nome" prefWidth="200"/>
+            <TableColumn fx:id="colPreco" text="Preço" prefWidth="150"/>
+            <TableColumn fx:id="colCategoria" text="Categoria" prefWidth="200"/>
+        </columns>
+
+    </TableView>
+
+    <!-- Botão sair -->
+    <Button text="Sair"
+            styleClass="button-v"
+            onAction="#sairAplicacao"/>
+</VBox>
